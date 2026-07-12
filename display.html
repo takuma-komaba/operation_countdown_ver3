@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operation Countdown Display</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600&family=Oxanium:wght@300;400;500;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="display-body">
+  <main class="display-shell">
+    <section class="display-track" aria-label="Pass timeline">
+      <div id="timelineTrack" class="timeline-stage">
+        <div class="timeline-line"></div>
+        <div class="timeline-line-glow"></div>
+
+        <div id="markerAos" class="marker">
+          <span class="marker-dot"></span>
+          <span class="marker-label">AOS</span>
+          <span class="marker-time"></span>
+        </div>
+
+        <div id="markerMax" class="marker">
+          <span class="marker-dot"></span>
+          <span class="marker-label">MAX</span>
+          <span class="marker-time"></span>
+        </div>
+
+        <div id="markerLos" class="marker">
+          <span class="marker-dot"></span>
+          <span class="marker-label">LOS</span>
+          <span class="marker-time"></span>
+        </div>
+
+        <div class="now-indicator">
+          <span class="now-beam"></span>
+          <span class="now-label">NOW</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="sky-view" aria-label="Sky pass view">
+      <canvas id="skyCanvas"></canvas>
+      <div class="sky-compass" aria-hidden="true">
+        <span class="sky-compass-label" data-azimuth="0">N</span>
+        <span class="sky-compass-label" data-azimuth="90">E</span>
+        <span class="sky-compass-label" data-azimuth="180">S</span>
+        <span class="sky-compass-label" data-azimuth="270">W</span>
+      </div>
+      <div class="sky-angle-labels" aria-hidden="true">
+        <span id="azimuthAngleLabel" class="angle-label angle-label-az">AZ ---deg</span>
+        <span id="elevationAngleLabel" class="angle-label angle-label-el">EL --deg</span>
+      </div>
+      <div class="replay-panel" aria-label="Replay controls">
+        <button id="replayButton" class="replay-button" type="button" disabled>REPLAY</button>
+        <div class="replay-meta">
+          <span id="replayStatus" class="replay-status">LIVE</span>
+          <span class="replay-progress" aria-hidden="true">
+            <span id="replayProgressFill" class="replay-progress-fill"></span>
+          </span>
+        </div>
+      </div>
+      <div class="view-switch" aria-label="View mode">
+        <button id="skyModeButton" class="view-switch-button is-active" type="button">SKY</button>
+        <button id="earthModeButton" class="view-switch-button" type="button">EARTH</button>
+      </div>
+    </section>
+
+    <header class="display-header">
+      <div id="countdownText" class="display-countdown">AOS-00:00:00</div>
+      <div id="passTimes" class="pass-times">AOS --:--:-- / MAX --:--:-- / LOS --:--:--</div>
+    </header>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+  <script src="./shared.js"></script>
+  <script src="./assets/satellite-image.js"></script>
+  <script src="./assets/earth-textures.js"></script>
+  <script src="./display.js"></script>
+</body>
+</html>

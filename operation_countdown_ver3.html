@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operation Countdown Ver.3</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;400;500;600&family=Oxanium:wght@300;400;500;600&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body class="setup-body">
+  <main class="setup-shell">
+    <section class="setup-card auto-launch-card">
+      <p class="eyebrow">ORIGAMISAT PASS TRACKER</p>
+      <h1>Launching Countdown</h1>
+      <p id="fetchStatus" class="status-text" aria-live="polite">Fetching latest pass from NORAD...</p>
+      <button id="refreshButton" type="button" class="secondary-button">Retry</button>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/satellite.js@5.0.0/dist/satellite.min.js"></script>
+  <script src="./shared.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
