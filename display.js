@@ -855,7 +855,6 @@ function renderEarthOrbit(referenceTime) {
 
   const periodMs = getOrbitPeriodMs(earthState.satrec);
   const startMs = referenceTime.getTime() - periodMs * 0.5;
-  const gmst = window.satellite.gstime(referenceTime);
   const points = [];
 
   for (let index = 0; index <= EARTH_ORBIT_SAMPLES; index += 1) {
@@ -864,7 +863,7 @@ function renderEarthOrbit(referenceTime) {
     if (!propagated.position) {
       continue;
     }
-    const ecf = window.satellite.eciToEcf(propagated.position, gmst);
+    const ecf = window.satellite.eciToEcf(propagated.position, window.satellite.gstime(time));
     points.push(earthPointFromEcf(ecf));
   }
 
